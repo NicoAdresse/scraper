@@ -2,7 +2,9 @@
 
 Created by: Nico Erdmann (NicoAdresse) on 29.07.2026 (Wednesday)
 
-**Current Version:** `v0.0.2`
+**Current Version:** `v0.0.3`
+
+This scraper only scrapes the 1000 books in http://books.toscrape.com/.
 
 # Structure <->
 
@@ -14,14 +16,17 @@ scraper/
 ├── LICENSE
 ├── main.py
 ├── src/
-│    └── scraper.py
+│   ├── model.py
+│   └── scraper.py
 ├── data/
-│   └── data.csv (hopefully)
+│   └── data.csv
 ```
 
 # About <->
 
-This is a small hobby net scraper that takes data from a website and spits them out.
+This is a small hobby net scraper that takes data from http://books.toscrape.com/ and then runs them through a LinearRegression model that predicts out a prediction, MAE (Mean Absolute Error), MAPE (Mean Absolute Percentage Error) and MSE (Mean Squared Error).
+
+It predicts the rating of a book.
 
 # Contributing <->
 
