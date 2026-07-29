@@ -28,9 +28,9 @@ def execute_model(rating: int) -> None:
 
     y_pred = model.predict(X_test)
     prediction = model.predict(predicting_object)
-    mae: float = mean_absolute_error(y_pred, y_test)
-    mape: float = mean_absolute_percentage_error(y_pred, y_test)
-    mse: float = mean_squared_error(y_pred, y_test)
+    mae = mean_absolute_error(y_pred, y_test)
+    mape = mean_absolute_percentage_error(y_pred, y_test)
+    mse = mean_squared_error(y_pred, y_test)
 
     print("--- Prediction ---")
     print(f"The model predicts: {prediction[0]:.2f}")
