@@ -14,7 +14,6 @@ def get_csv() -> pd.DataFrame:
 
 def execute_model(rating: int) -> None:
     df = get_csv()
-    print(df.columns.tolist())
     X = df[['Rating']]
     y = df['Price']
 

@@ -3,8 +3,10 @@
 import pandas as pd
 import requests
 from bs4 import BeautifulSoup
-import os
+from os import mkdir
 from pathlib import Path
+from urllib.parse import urljoin
+import time
 
 def get_rating(rating_class) -> int:
     mapping = {'One': 1, 'Two': 2, 'Three': 3, 'Four': 4, 'Five': 5}
@@ -13,36 +15,40 @@ def get_rating(rating_class) -> int:
             return mapping[word]
     return 0
 
-def scraper(url: str, verbose: bool) -> None:
-    response = requests.get(url)
-    soup = BeautifulSoup(response.text, 'html.parser')
-    objects = soup.find_all('article', class_='product_pod')
+def scraper(base_url: str, verbose: bool) -> None:
     data = []
-
-    for object in objects:
-        title: str = str(object.h3.a['title'])
-        price: float = float(object.find('p', class_='price_color').text.removeprefix('Â').removeprefix('£'))
+    current_url = base_url
+    
+    while current_url:
+        if verbose:
+            print(f"Scraping: {current_url}")
         
-        rating_classes = object.find('p', class_='star-rating')['class']
-        rating: int = get_rating(rating_classes)
-        data.append({'Title': title, 'Price': price, 'Rating': rating})
+        response = requests.get(current_url)
+        soup = BeautifulSoup(response.text, 'html.parser')
+        
+        objects = soup.find_all('article', class_='product_pod')
+        for obj in objects:
+            title = str(obj.h3.a['title'])
+            price = float(obj.find('p', class_='price_color').text.removeprefix('Â').removeprefix('£'))
+            rating_classes = obj.find('p', class_='star-rating')['class']
+            rating = get_rating(rating_classes)
+            data.append({'Title': title, 'Price': price, 'Rating': rating})
+        
+        next_button = soup.select_one('li.next > a')
+        if next_button:
+            next_url = next_button['href']
+            current_url = urljoin(current_url, next_url)
+            time.sleep(1)
+        else:
+            current_url = None
 
-    df = pd.DataFrame(data)
-
+    df: pd.DataFrame = pd.DataFrame(data)
+    
+    data_path = Path('data/')
+    if not data_path.is_dir():
+        mkdir('data/')
+    
+    df.to_csv('data/data.csv', index=False)
+    
     if verbose:
-        print("--- First 5 Rows ---")
-        print(df.head())
-
-        print("\n--- Data Info ---")
-        print(df.info())
-
-        print("Creating csv file for data...")
-        print("Done!")
-
-    data_path: Path = Path('data/')
-
-    if data_path.is_dir():
-        df.to_csv('data/data.csv', index=False)
-    else:
-        os.mkdir('data/')
-        df.to_csv('data/data.csv', index=False)
+        print(f"Done! Scraped {len(df)} total rows.")
