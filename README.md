@@ -2,7 +2,7 @@
 
 Created by: Nico Erdmann (NicoAdresse) on 29.07.2026 (Wednesday)
 
-**Current Version:** `v0.0.3`
+**Current Version:** `v1.0.0`
 
 This scraper only scrapes the 1000 books in http://books.toscrape.com/.
 
@@ -19,7 +19,7 @@ scraper/
 │   ├── model.py
 │   └── scraper.py
 ├── data/
-│   └── data.csv
+│   └── data.csv <- (Will appear after you run RUN.sh)
 ```
 
 # About <->
@@ -30,7 +30,7 @@ It predicts the rating of a book.
 
 # Contributing <->
 
-I do not expect contributions.
+I do not expect contributions or outside help, as this was just to be a learning project to get data from a specific website.
 
 # License <->
 
